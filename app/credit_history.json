@@ -1,0 +1,52 @@
+[
+    {
+        "business_info": {
+            "business_region": "addis_ababa",
+            "business_subcity": "Bole",
+            "business_woreda": "07",
+            "business_level": "startup",
+            "business_number_of_employees": 3,
+            "business_source_of_initial_capital": "own",
+            "business_sector": "building_and_construction",
+            "business_annual_income": 500000,
+            "business_association_type": "own",
+            "business_starting_capital": 100000,
+            "business_current_capital": 200000,
+            "business_annual_profit": 150000,
+            "business_establishment_year": "2015",
+            "business_monthly_income": 4000,
+            "business_description": "small shop",
+            "customer_age": 45,
+            "customer_level_of_education": "bachelors",
+            "customer_gender": "f",
+            "customer_marital_status": "married",
+            "customer_document_type": "PASSPORT"
+        },
+        "credit_score": 671
+    },
+    {
+        "business_info": {
+            "business_region": "addis_ababa",
+            "business_subcity": "Bole",
+            "business_woreda": "07",
+            "business_level": "startup",
+            "business_number_of_employees": 3,
+            "business_source_of_initial_capital": "own",
+            "business_sector": "building_and_construction",
+            "business_annual_income": 500000,
+            "business_association_type": "own",
+            "business_starting_capital": 100000,
+            "business_current_capital": 200000,
+            "business_annual_profit": 150000,
+            "business_establishment_year": "2015",
+            "business_monthly_income": 4000,
+            "business_description": "small shop",
+            "customer_age": 45,
+            "customer_level_of_education": "bachelors",
+            "customer_gender": "f",
+            "customer_marital_status": "married",
+            "customer_document_type": "PASSPORT"
+        },
+        "credit_score": 511
+    }
+]

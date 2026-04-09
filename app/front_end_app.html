@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Credit Score Application</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom CSS for the message box */
+      #message-box {
+        display: none;
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #f0fdf4;
+        color: #15803d;
+        padding: 16px;
+        border-radius: 6px;
+        border: 1px solid #16a34a;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+        text-align: center;
+      }
+      #message-box.error {
+        background-color: #fee2e2;
+        color: #dc2626;
+        border-color: #b91c1c;
+      }
+      #message-box.show {
+        display: block;
+      }
+
+      /* CSS for the loading indicator */
+      .loading-indicator {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 24px;
+        border-radius: 50%;
+        /* background-color: rgba(255, 255, 255, 0.8); */ /* Optional: Add a semi-transparent background */
+        z-index: 100;
+        text-align: center;
+      }
+      .loading-indicator.show {
+        display: block;
+      }
+
+      .motion-circle {
+        border: 4px solid rgba(0, 0, 0, 0.1);
+        border-left-color: #34d399;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin-bottom: 8px;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 font-inter">
+    <div class="container mx-auto p-6 rounded-lg shadow-md bg-white mt-10">
+      <h1 class="text-2xl font-semibold text-blue-600 text-center mb-8">Credit Score Application</h1>
+
+      <form id="credit-score-form" class="space-y-4">
+        <div>
+          <label for="product-type" class="block text-gray-700 text-sm font-bold mb-2">Product Type:</label>
+          <select id="product-type" name="product_type" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+            <option value="safee_micro">Safee Micro</option>
+            <option value="safee_nano">Safee Nano</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 text-sm font-bold mb-2">Business Information:</label>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="business-region" class="block text-gray-700 text-sm font-bold mb-2">Business Region:</label>
+              <input type="text" id="business-region" name="business_info[business_region]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="addis_ababa"/>
+            </div>
+            <div>
+              <label for="business-subcity" class="block text-gray-700 text-sm font-bold mb-2">Business Subcity:</label>
+              <input type="text" id="business-subcity" name="business_info[business_subcity]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="Bole"/>
+            </div>
+            <div>
+              <label for="business-woreda" class="block text-gray-700 text-sm font-bold mb-2">Business Woreda:</label>
+              <input type="text" id="business-woreda" name="business_info[business_woreda]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="07"/>
+            </div>
+            <div>
+              <label for="business-level" class="block text-gray-700 text-sm font-bold mb-2">Business Level:</label>
+              <input type="text" id="business-level" name="business_info[business_level]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="startup"/>
+            </div>
+            <div>
+              <label for="number-of-employees" class="block text-gray-700 text-sm font-bold mb-2">Number of Employees:</label>
+              <input type="number" id="number-of-employees" name="business_info[business_number_of_employees]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="3"/>
+            </div>
+            <div>
+              <label for="source-of-initial-capital" class="block text-gray-700 text-sm font-bold mb-2">Source of Initial Capital:</label>
+              <input type="text" id="source-of-initial-capital" name="business_info[business_source_of_initial_capital]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="own"/>
+            </div>
+            <div>
+              <label for="business-sector" class="block text-gray-700 text-sm font-bold mb-2">Business Sector:</label>
+              <input type="text" id="business-sector" name="business_info[business_sector]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="building_and_construction"/>
+            </div>
+            <div>
+              <label for="business-annual-income" class="block text-gray-700 text-sm font-bold mb-2">Business Annual Income:</label>
+              <input type="number" id="business-annual-income" name="business_info[business_annual_income]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="500000"/>
+            </div>
+             <div>
+              <label for="business-association-type" class="block text-gray-700 text-sm font-bold mb-2">Business Association Type:</label>
+              <input type="text" id="business-association-type" name="business_info[business_association_type]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="own"/>
+            </div>
+            <div>
+              <label for="business-starting-capital" class="block text-gray-700 text-sm font-bold mb-2">Business Starting Capital:</label>
+              <input type="number" id="business-starting-capital" name="business_info[business_starting_capital]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="100000"/>
+            </div>
+            <div>
+              <label for="business-current-capital" class="block text-gray-700 text-sm font-bold mb-2">Business Current Capital:</label>
+              <input type="number" id="business-current-capital" name="business_info[business_current_capital]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="200000"/>
+            </div>
+            <div>
+              <label for="business-annual-profit" class="block text-gray-700 text-sm font-bold mb-2">Business Annual Profit:</label>
+              <input type="number" id="business-annual-profit" name="business_info[business_annual_profit]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="150000"/>
+            </div>
+            <div>
+              <label for="business-establishment-year" class="block text-gray-700 text-sm font-bold mb-2">Business Establishment Year:</label>
+              <input type="number" id="business-establishment-year" name="business_info[business_establishment_year]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="2015"/>
+            </div>
+            <div>
+              <label for="business-monthly-income" class="block text-gray-700 text-sm font-bold mb-2">Business Monthly Income:</label>
+              <input type="number" id="business-monthly-income" name="business_info[business_monthly_income]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="4000"/>
+            </div>
+            <div>
+              <label for="business-description" class="block text-gray-700 text-sm font-bold mb-2">Business Description:</label>
+              <input type="text" id="business-description" name="business_info[business_description]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="small shop"/>
+            </div>
+            <div>
+              <label for="owner-age" class="block text-gray-700 text-sm font-bold mb-2">Owner's Age:</label>
+              <input type="number" id="owner-age" name="business_info[customer_age]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="45"/>
+            </div>
+            <div>
+              <label for="owner-education-level" class="block text-gray-700 text-sm font-bold mb-2">Owner's Education Level:</label>
+              <input type="text" id="owner-education-level" name="business_info[customer_level_of_education]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="bachelors"/>
+            </div>
+            <div>
+              <label for="owner-gender" class="block text-gray-700 text-sm font-bold mb-2">Owner's Gender:</label>
+              <input type="text" id="owner-gender" name="business_info[customer_gender]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="f"/>
+            </div>
+            <div>
+              <label for="owner-marital-status" class="block text-gray-700 text-sm font-bold mb-2">Owner's Marital Status:</label>
+              <input type="text" id="owner-marital-status" name="business_info[customer_marital_status]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="married"/>
+            </div>
+             <div>
+              <label for="customer-document-type" class="block text-gray-700 text-sm font-bold mb-2">Customer Document Type:</label>
+              <input type="text" id="customer-document-type" name="business_info[customer_document_type]" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="PASSPORT"/>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="bg-gradient-to-r from-green-400 to-blue-500 hover:from-green-500 hover:to-blue-600 text-white font-bold py-2 px-4 rounded-full shadow-md focus:outline-none focus:shadow-outline transition duration-300 ease-in-out">Get Credit Score</button>
+      </form>
+      <div id="loading-indicator" class="loading-indicator">
+        <div class="motion-circle"></div>
+        <p>Credit score calculation is in progress...</p>
+      </div>
+
+      <div id="result" class="mt-8 p-6 rounded-lg shadow-md bg-gray-50 hidden">
+        <h2 class="text-xl font-semibold text-green-600 text-center mb-4">Credit Score Result</h2>
+        <div id="credit-score" class="text-3xl font-bold text-center text-blue-700 mb-4"></div>
+        <div id="explanation" class="text-gray-800"></div>
+      </div>
+      <div id="message-box" class=""></div>
+    </div>
+
+    <script>
+      const form = document.getElementById("credit-score-form");
+      const resultContainer = document.getElementById("result");
+      const creditScoreDisplay = document.getElementById("credit-score");
+      const explanationDisplay = document.getElementById("explanation");
+      const messageBox = document.getElementById("message-box");
+      const loadingIndicator = document.getElementById("loading-indicator");
+
+      function showMessage(message, type = 'success') {
+        messageBox.textContent = message;
+        messageBox.className = `fixed top-4 left-1/2 transform -translate-x-1/2 bg-${type === 'success' ? 'green' : 'red'}-100 text-${type === 'success' ? 'green' : 'red'}-700 border border-${type === 'success' ? 'green' : 'red'}-400 px-4 py-2 rounded shadow-md z-50`;
+        messageBox.classList.add('show');
+        setTimeout(() => {
+          messageBox.classList.remove('show');
+        }, 5000);
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(form);
+        const data = {
+          product_type: formData.get('product_type'),
+          business_info: {
+            business_region: formData.get('business_info[business_region]'),
+            business_subcity: formData.get('business_info[business_subcity]'),
+            business_woreda: formData.get('business_info[business_woreda]'),
+            business_level: formData.get('business_info[business_level]'),
+            business_number_of_employees: parseInt(formData.get('business_info[business_number_of_employees]')),
+            business_source_of_initial_capital: formData.get('business_info[business_source_of_initial_capital]'),
+            business_sector: formData.get('business_info[business_sector]'),
+            business_annual_income: parseInt(formData.get('business_info[business_annual_income]')),
+            business_association_type: formData.get('business_info[business_association_type]'),
+            business_starting_capital: parseInt(formData.get('business_info[business_starting_capital]')),
+            business_current_capital: parseInt(formData.get('business_info[business_current_capital]')),
+            business_annual_profit: parseInt(formData.get('business_info[business_annual_profit]')),
+            business_establishment_year: formData.get('business_info[business_establishment_year]'),
+            business_monthly_income: parseInt(formData.get('business_info[business_monthly_income]')),
+            business_description: formData.get('business_info[business_description]'),
+            customer_age: parseInt(formData.get('business_info[customer_age]')),
+            customer_level_of_education: formData.get('business_info[customer_level_of_education]'),
+            customer_gender: formData.get('business_info[customer_gender]'),
+            customer_marital_status: formData.get('business_info[customer_marital_status]'),
+            customer_document_type: formData.get('business_info[customer_document_type]'),
+          },
+        };
+
+        // Log the data before sending
+        console.log("Data being sent:", data);
+
+        // Show the loading indicator
+        loadingIndicator.classList.add('show');
+
+        try {
+          const response = await fetch("http://localhost:8000/credit_score/", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Access-Control-Allow-Origin": "*",
+              "Authorization": "Bearer test_user_123" // Added Authorization header
+            },
+            body: JSON.stringify(data),
+          });
+
+          if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.detail || "Failed to fetch credit score.");
+          }
+
+          const result = await response.json();
+
+          // Hide the loading indicator
+          loadingIndicator.classList.remove('show');
+          creditScoreDisplay.textContent = result.final_credit_score;
+          explanationDisplay.textContent = result.explanation;
+          resultContainer.classList.remove("hidden");
+          showMessage("Credit score retrieved successfully!", "success");
+
+        } catch (error) {
+          showMessage(`Error: ${error.message}`, "error");
+          console.error("Error:", error);
+          resultContainer.classList.add("hidden");
+          loadingIndicator.classList.remove('show');
+        }
+      });
+    </script>
+  </body>
+</html>
